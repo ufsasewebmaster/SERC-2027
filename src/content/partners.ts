@@ -42,9 +42,4 @@ export const partners: Partner[] = [
     logo: "/images/partners/mitsubishi-motors.webp",
     href: "https://www.mitsubishicars.com/",
   },
-  {
-    name: "ExxonMobil",
-    logo: "/images/partners/exxonmobil.webp",
-    href: "https://corporate.exxonmobil.com/",
-  },
 ];

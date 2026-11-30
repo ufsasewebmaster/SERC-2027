@@ -112,4 +112,11 @@ export const team: TeamMember[] = [
     major: "Food Science",
     linkedin: "https://www.linkedin.com/in/zhiqi-lily-lou/",
   },
+  {
+    name: "Andrew Chen",
+    position: "Decorations Coordinator",
+    major: "Computer Science",
+    photo: "/images/team/andrew.jpg",
+    linkedin: "https://www.linkedin.com/in/andrewchen0617/",
+  },
 ];
