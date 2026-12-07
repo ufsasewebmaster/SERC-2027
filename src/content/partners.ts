@@ -42,4 +42,22 @@ export const partners: Partner[] = [
     logo: "/images/partners/mitsubishi-motors.webp",
     href: "https://www.mitsubishicars.com/",
   },
+  {
+    name: "Publix",
+    logo: "/images/partners/publix.png",
+    href: "https://www.publix.com/",
+  },
+];
+
+export const foodSponsors: Partner[] = [
+  {
+    name: "PUR Gum",
+    logo: "/images/food-sponsors/pur-gum.png",
+    href: "https://thepurcompany.com/",
+  },
+  {
+    name: "Nami Matcha",
+    logo: "/images/food-sponsors/nami-matcha.png",
+    href: "https://namimatcha.com/",
+  },
 ];
