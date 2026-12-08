@@ -60,4 +60,9 @@ export const foodSponsors: Partner[] = [
     logo: "/images/food-sponsors/nami-matcha.png",
     href: "https://namimatcha.com/",
   },
+  {
+    name: "JiMMYBAR",
+    logo: "/images/food-sponsors/jimmybar.png",
+    href: "https://jimmybars.com/",
+  },
 ];

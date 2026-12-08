@@ -106,7 +106,7 @@ export const team: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/raghavsharma14/",
   },
   {
-    name: "Lily Lou",
+    name: "Zhiqi (Lily) Lou",
     photo: "/images/team/zhiqi.JPG",
     position: "Food Coordinator",
     major: "Food Science",

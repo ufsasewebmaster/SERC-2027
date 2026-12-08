@@ -18,7 +18,10 @@ export default function Faq() {
                 <>
                   <p>{f.a}</p>
                   {f.link && (
-                    <Link href={f.link.href} className="mt-3 inline-block font-semibold text-rust underline underline-offset-4">
+                    <Link
+                      href={f.link.href}
+                      className="mt-3 inline-block font-semibold text-rust underline underline-offset-4"
+                    >
                       {f.link.label} →
                     </Link>
                   )}
@@ -28,10 +31,22 @@ export default function Faq() {
           />
         </div>
         <p className="mt-10 text-center text-lg">
-          Didn&apos;t find your answer? Email us at{" "}
-          <a href={`mailto:${event.partnershipEmail}`} className="font-semibold text-rust underline underline-offset-4">
+          <span className="block">Didn&apos;t find your answer?</span>
+          Email us at{" "}
+          <a
+            href={`mailto:${event.partnershipEmail}`}
+            className="font-semibold text-rust underline underline-offset-4"
+          >
             {event.partnershipEmail}
-          </a>.
+          </a>{" "}
+          or{" "}
+          <a
+            href={`mailto:${event.alternateContactEmail}`}
+            className="font-semibold text-rust underline underline-offset-4"
+          >
+            {event.alternateContactEmail}
+          </a>
+          .
         </p>
       </div>
     </section>

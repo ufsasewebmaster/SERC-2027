@@ -17,6 +17,7 @@ export const event = {
   // Countdown target (Eastern Time). Change the time once the schedule is final.
   startsAt: "2027-01-17T08:00:00-05:00",
   contactEmail: "ufsase.conference@gmail.com",
+  alternateContactEmail: "serc@saseconnect.org",
   partnershipEmail: "ufsase.conference@gmail.com",
 };
 

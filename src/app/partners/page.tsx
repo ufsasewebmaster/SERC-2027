@@ -95,6 +95,12 @@ export default function PartnersPage() {
             >
               Email {event.partnershipEmail}
             </a>
+            <p className="mt-3 text-lg">
+              or{" "}
+              <a href={`mailto:${event.alternateContactEmail}?subject=SERC%202027%20Partnership`} className="font-semibold underline underline-offset-4">
+                {event.alternateContactEmail}
+              </a>
+            </p>
           </div>
         </div>
       </section>
