@@ -2,12 +2,16 @@ import Image from "next/image";
 import { partners } from "@/content/partners";
 import { BoxIcon } from "./decor";
 
-export default function PartnerGrid() {
+export default function PartnerGrid({ limit }: { limit?: number }) {
+  let visiblePartners = partners;
+  if (limit !== undefined) {
+    visiblePartners = partners.slice(0, limit);
+  }
   return (
     <>
-      {partners.length > 0 ? (
+      {visiblePartners.length > 0 ? (
         <ul className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
-          {partners.map((p, i) => {
+          {visiblePartners.map((p, i) => {
             const logo = (
               <div className="relative aspect-[3/2] w-full overflow-hidden">
                 <Image

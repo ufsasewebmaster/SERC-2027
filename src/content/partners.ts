@@ -47,6 +47,16 @@ export const partners: Partner[] = [
     logo: "/images/partners/publix.png",
     href: "https://www.publix.com/",
   },
+  {
+    name: "Florida Department of Transportation",
+    logo: "/images/partners/fdot.png",
+    href: "https://www.fdot.gov/",
+  },
+  {
+    name: "Tucker-Davis Technologies",
+    logo: "/images/partners/tucker-davis.png",
+    href: "https://www.tdt.com/",
+  },
 ];
 
 export const foodSponsors: Partner[] = [
