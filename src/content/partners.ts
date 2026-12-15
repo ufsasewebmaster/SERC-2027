@@ -33,19 +33,24 @@ export const partners: Partner[] = [
     logoFit: "cover",
   },
   {
-    name: "Michelin",
-    logo: "/images/partners/michelin.webp",
-    href: "https://www.michelin.com/",
-  },
-  {
     name: "Mitsubishi Motors",
     logo: "/images/partners/mitsubishi-motors.webp",
     href: "https://www.mitsubishicars.com/",
   },
   {
+    name: "JPMorganChase",
+    logo: "/images/partners/jpmorganchase.svg",
+    href: "https://www.jpmorganchase.com/",
+  },
+  {
     name: "Publix",
     logo: "/images/partners/publix.png",
     href: "https://www.publix.com/",
+  },
+  {
+    name: "Michelin",
+    logo: "/images/partners/michelin.webp",
+    href: "https://www.michelin.com/",
   },
   {
     name: "Florida Department of Transportation",
