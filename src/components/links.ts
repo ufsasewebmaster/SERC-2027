@@ -10,4 +10,5 @@ export const pageLinks = [
   { href: "/schedule", label: "Schedule" },
   { href: "/partners", label: "Partners" },
   { href: "/symposium", label: "Symposium" },
+  { href: "/explore", label: "Explore GNV" },
 ];

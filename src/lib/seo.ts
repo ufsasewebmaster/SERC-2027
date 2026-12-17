@@ -4,7 +4,7 @@ import { event, registration } from "@/content/site";
 export const siteUrl = "https://serc.ufsase.com";
 
 /** Every indexable route, used by the sitemap. */
-export const routes = ["/", "/symposium", "/schedule", "/partners"] as const;
+export const routes = ["/", "/symposium", "/schedule", "/partners", "/explore"] as const;
 
 const ogImage = {
   url: "/images/og-lockup.jpg",
