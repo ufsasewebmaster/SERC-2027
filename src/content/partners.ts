@@ -67,6 +67,16 @@ export const partners: Partner[] = [
     logo: "/images/partners/tucker-davis.png",
     href: "https://www.tdt.com/",
   },
+  {
+    name: "Abbott",
+    logo: "/images/partners/abbott.svg",
+    href: "https://www.abbott.com/en-us/homepage",
+  },
+  {
+    name: "Florida Community Innovation",
+    logo: "/images/partners/fci.jpeg",
+    href: "https://floridainnovation.org/",
+  },
 ];
 
 export const foodSponsors: Partner[] = [
