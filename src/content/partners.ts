@@ -12,6 +12,16 @@ export const partners: Partner[] = [
     href: "https://www.nasa.gov/",
   },
   {
+    name: "Microsoft",
+    logo: "/images/partners/microsoft.svg",
+    href: "https://www.microsoft.com/",
+  },
+  {
+    name: "JPMorganChase",
+    logo: "/images/partners/jpmorganchase.svg",
+    href: "https://www.jpmorganchase.com/",
+  },
+  {
     name: "Mortenson",
     logo: "/images/partners/mortenson.png",
     href: "https://www.mortenson.com/",
@@ -36,11 +46,6 @@ export const partners: Partner[] = [
     name: "Mitsubishi Motors",
     logo: "/images/partners/mitsubishi-motors.webp",
     href: "https://www.mitsubishicars.com/",
-  },
-  {
-    name: "JPMorganChase",
-    logo: "/images/partners/jpmorganchase.svg",
-    href: "https://www.jpmorganchase.com/",
   },
   {
     name: "Publix",
