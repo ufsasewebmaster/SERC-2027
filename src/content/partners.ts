@@ -74,7 +74,7 @@ export const partners: Partner[] = [
   },
   {
     name: "Florida Community Innovation",
-    logo: "/images/partners/fci.jpeg",
+    logo: "/images/partners/floridainnovation.png",
     href: "https://floridainnovation.org/",
   },
 ];
