@@ -22,19 +22,29 @@ export const partners: Partner[] = [
     href: "https://www.jpmorganchase.com/",
   },
   {
+    name: "Mayo Clinic",
+    logo: "/images/partners/mayo-clinic.png",
+    href: "https://www.mayoclinic.org/",
+  },
+  {
     name: "Mortenson",
     logo: "/images/partners/mortenson.png",
     href: "https://www.mortenson.com/",
   },
   {
+    name: "Michelin",
+    logo: "/images/partners/michelin.webp",
+    href: "https://www.michelin.com/",
+  },
+  {
+    name: "Publix",
+    logo: "/images/partners/publix.png",
+    href: "https://www.publix.com/",
+  },
+  {
     name: "Sandia National Laboratories",
     logo: "/images/partners/sandia.png",
     href: "https://www.sandia.gov/",
-  },
-  {
-    name: "Mayo Clinic",
-    logo: "/images/partners/mayo-clinic.png",
-    href: "https://www.mayoclinic.org/",
   },
   {
     name: "PepsiCo",
@@ -46,16 +56,6 @@ export const partners: Partner[] = [
     name: "Mitsubishi Motors",
     logo: "/images/partners/mitsubishi-motors.webp",
     href: "https://www.mitsubishicars.com/",
-  },
-  {
-    name: "Publix",
-    logo: "/images/partners/publix.png",
-    href: "https://www.publix.com/",
-  },
-  {
-    name: "Michelin",
-    logo: "/images/partners/michelin.webp",
-    href: "https://www.michelin.com/",
   },
   {
     name: "Florida Department of Transportation",
