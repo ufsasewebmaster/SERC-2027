@@ -301,13 +301,13 @@ function PriceLine() {
   return (
     <p className="mt-3 flex flex-wrap items-baseline gap-x-2">
       <span className="font-display text-3xl font-extrabold text-rust">
-        {registration.price}
+        {registration.latePrice}
       </span>
       <span className="text-base">per person</span>
-      <span className="text-sm text-ink/75">
+      {/* <span className="text-sm text-ink/75">
         ({registration.latePrice} after{" "}
         {registration.lateDeadline || "the early deadline"})
-      </span>
+      </span> */}
     </p>
   );
 }
