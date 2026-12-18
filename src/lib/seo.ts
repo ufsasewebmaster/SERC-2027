@@ -62,7 +62,7 @@ export function eventJsonLd() {
     },
     offers: {
       "@type": "Offer",
-      price: registration.price.replace(/[^0-9.]/g, ""),
+      price: registration.latePrice.replace(/[^0-9.]/g, ""),
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
       url: ticketUrl,
