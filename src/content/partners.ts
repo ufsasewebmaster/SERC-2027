@@ -77,6 +77,11 @@ export const partners: Partner[] = [
     logo: "/images/partners/floridainnovation.png",
     href: "https://floridainnovation.org/",
   },
+  {
+    name: "Stellar",
+    logo: "/images/partners/stellar.jpg",
+    href: "https://www.stellar.net/",
+  },
 ];
 
 export const foodSponsors: Partner[] = [
