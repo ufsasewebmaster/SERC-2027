@@ -88,7 +88,7 @@ export default function RegistrationTicket() {
                     REGISTER
                   </span>
                   <span className="mt-1 rounded-full bg-ink px-1.5 py-0.5 text-[0.55rem] font-semibold text-paper sm:text-xl max-sm:mt-0.5 max-sm:text-[0.62rem]">
-                    {registration.price}
+                    {registration.latePrice}
                   </span>
                 </span>
               </span>
