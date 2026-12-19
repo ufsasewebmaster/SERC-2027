@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
-  directionsUrl,
   exploreCategories,
   type ExploreCategory,
   type ExploreCategoryId,
@@ -39,7 +38,7 @@ function CategoryIcon({
         </>
       );
       break;
-    case "venue":
+    case "parking":
       artwork = (
         <>
           <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
@@ -279,43 +278,69 @@ function CategoryDetails({
   headingId: string;
 }) {
   return (
-    <div>
+    <div className="lg:absolute lg:inset-0 lg:flex lg:flex-col">
       <div
-        className={`flex items-center gap-3 border-b-[3px] border-ink p-5 sm:p-6 ${category.color}`}
+        className={`flex items-center gap-3 border-b-[3px] border-ink p-5 sm:p-6 lg:shrink-0 ${category.color}`}
       >
-        <CategoryIcon category={category.id} className="size-7 shrink-0" />
-        <h2
-          id={headingId}
-          className="font-heading text-xl font-bold sm:text-2xl"
-        >
-          {category.label}
-        </h2>
+        <div className="flex shrink-0 items-center gap-3">
+          <CategoryIcon category={category.id} className="size-7 shrink-0" />
+          <h2
+            id={headingId}
+            className="font-heading text-xl font-bold sm:text-2xl"
+          >
+            {category.label}
+          </h2>
+        </div>
+        {category.parkingNote && (
+          <p className="min-w-0 text-left text-sm leading-[14px] sm:leading-4">
+            {category.parkingNote.summary}{" "}
+            <span className="lg:block">{category.parkingNote.reminder}</span>
+          </p>
+        )}
       </div>
-      <div className="space-y-5 p-5 sm:p-6">
+      <div
+        className="p-5 sm:p-6 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain"
+        tabIndex={0}
+        role="region"
+        aria-label={`${category.label} locations`}
+      >
         <ul className="space-y-4">
           {category.places.map((place) => (
             <li
               key={place.name}
               className="rounded-2xl border-2 border-ink/30 bg-paper p-4"
             >
-              <p className="font-heading text-sm font-semibold text-rust">
-                {place.tag}
-              </p>
-              <h3 className="mt-2 font-heading text-lg font-bold">
-                {place.name}
-              </h3>
+              {place.tag && (
+                <p className="font-heading text-sm font-semibold text-rust">
+                  {place.tag}
+                </p>
+              )}
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <h3 className="font-heading text-lg font-bold">{place.name}</h3>
+                {place.badge && (
+                  <span className="rounded-full border-2 border-ink bg-star px-2.5 py-0.5 text-sm font-semibold">
+                    {place.badge}
+                  </span>
+                )}
+              </div>
               {place.description && (
                 <p className="mt-2 leading-relaxed">{place.description}</p>
               )}
               <p className="mt-3 text-lg text-rust">{place.location}</p>
-              {place.note && (
-                <p className="mt-3 rounded-lg bg-cream p-3 text-sm leading-relaxed">
-                  {place.note}
-                </p>
-              )}
               <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-semibold">
+                {place.booking && (
+                  <a
+                    href={place.booking.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-10 items-center gap-1 rounded-full border-2 border-ink bg-sky px-3 py-1.5 hover:bg-star"
+                    aria-label={`${place.booking.label} at ${place.name} (opens in a new tab)`}
+                  >
+                    {place.booking.label} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
                 <a
-                  href={directionsUrl(place.mapsQuery)}
+                  href={place.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-10 items-center gap-1 rounded-full border-2 border-ink bg-cream px-3 py-1.5 hover:bg-star"
@@ -323,15 +348,17 @@ function CategoryDetails({
                 >
                   Get Directions <span aria-hidden="true">↗</span>
                 </a>
-                <a
-                  href={place.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline underline-offset-4 hover:text-rust"
-                  aria-label={`${place.name} official website (opens in a new tab)`}
-                >
-                  Official Website
-                </a>
+                {place.website && (
+                  <a
+                    href={place.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 hover:text-rust"
+                    aria-label={`${place.name} official website (opens in a new tab)`}
+                  >
+                    Official Website
+                  </a>
+                )}
               </div>
             </li>
           ))}
@@ -342,38 +369,25 @@ function CategoryDetails({
 }
 
 export default function ExploreGainesville() {
-  const [activeId, setActiveId] = useState<ExploreCategoryId>("venue");
-  const [sheetOpen, setSheetOpen] = useState(false);
-  const sheetRef = useRef<HTMLDialogElement>(null);
+  const [activeId, setActiveId] = useState<ExploreCategoryId>("parking");
+  const detailsRef = useRef<HTMLElement>(null);
   const active = exploreCategories.find(
     (category) => category.id === activeId,
   )!;
 
-  useEffect(() => {
-    if (!sheetOpen) return;
-    const sheet = sheetRef.current;
-    if (!sheet) return;
-    sheet.showModal();
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      if (sheet.open) sheet.close();
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [sheetOpen]);
-
-  useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 1024px)");
-    const onResize = () => {
-      if (desktop.matches) setSheetOpen(false);
-    };
-    desktop.addEventListener("change", onResize);
-    return () => desktop.removeEventListener("change", onResize);
-  }, []);
-
   function selectCategory(id: ExploreCategoryId) {
     setActiveId(id);
-    if (window.matchMedia("(max-width: 1023px)").matches) setSheetOpen(true);
+    if (!window.matchMedia("(max-width: 1023px)").matches) return;
+
+    requestAnimationFrame(() => {
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      detailsRef.current?.scrollIntoView({
+        behavior: reduceMotion ? "instant" : "smooth",
+        block: "start",
+      });
+    });
   }
 
   return (
@@ -397,6 +411,7 @@ export default function ExploreGainesville() {
                   type="button"
                   onClick={() => selectCategory(category.id)}
                   aria-pressed={selected}
+                  aria-controls="gnv-details"
                   aria-label={`Explore ${category.label}`}
                   className="group absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-xl focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-rust"
                   style={{
@@ -430,6 +445,7 @@ export default function ExploreGainesville() {
               type="button"
               onClick={() => selectCategory(category.id)}
               aria-pressed={category.id === activeId}
+              aria-controls="gnv-details"
               className={`flex min-h-14 items-center justify-center gap-2 rounded-2xl border-[3px] border-ink px-2 py-3 font-heading text-xs font-semibold shadow-[2px_2px_0_var(--color-ink)] transition-colors hover:bg-star sm:text-sm ${category.id === activeId ? category.color : "bg-paper"}`}
             >
               <CategoryIcon
@@ -443,41 +459,17 @@ export default function ExploreGainesville() {
       </div>
 
       <section
-        className="sticker hidden min-w-0 overflow-hidden bg-paper lg:block"
-        aria-labelledby="gnv-desktop-title"
+        ref={detailsRef}
+        id="gnv-details"
+        className="sticker relative min-h-0 min-w-0 self-stretch overflow-hidden bg-paper"
+        aria-labelledby="gnv-details-title"
       >
-        <CategoryDetails category={active} headingId="gnv-desktop-title" />
+        <CategoryDetails
+          key={active.id}
+          category={active}
+          headingId="gnv-details-title"
+        />
       </section>
-
-      <dialog
-        ref={sheetRef}
-        onClose={() => setSheetOpen(false)}
-        aria-labelledby="gnv-sheet-title"
-        className="fixed inset-x-0 top-auto bottom-0 m-0 max-h-[85dvh] w-full max-w-none rounded-t-[1.75rem] border-[3px] border-ink bg-paper p-0 text-ink shadow-xl backdrop:bg-ink/50 lg:hidden"
-      >
-        <div className="sticky top-0 z-10 flex justify-end border-b-2 border-ink/20 bg-paper px-4 py-2">
-          <button
-            type="button"
-            onClick={() => setSheetOpen(false)}
-            className="flex min-h-11 items-center gap-2 rounded-full border-2 border-ink bg-cream px-4 font-heading text-sm font-semibold"
-            autoFocus
-          >
-            Close{" "}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              className="size-4"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            >
-              <path d="m6 6 12 12M18 6 6 18" />
-            </svg>
-          </button>
-        </div>
-        <CategoryDetails category={active} headingId="gnv-sheet-title" />
-      </dialog>
     </div>
   );
 }
