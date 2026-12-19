@@ -29,6 +29,7 @@ npm run build    # production build (all pages are static)
 
 - `/` — scrolling homepage: hero, About, What's in the box?, partner logos, team blind boxes, countdown, FAQs
 - `/schedule` — conference timeline; edit times and activities in `src/content/schedule.ts`
+- `/explore` — illustrated Gainesville guide; edit categories, places, links, and travel notes in `src/content/explore.ts`
 - `/partners` — partner logo grid
 - `/symposium` — research symposium + apply button
 
