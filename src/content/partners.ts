@@ -26,15 +26,16 @@ export const partners: Partner[] = [
     logo: "/images/partners/tesla.png",
     href: "https://www.tesla.com/",
   },
+
   {
     name: "Mayo Clinic",
     logo: "/images/partners/mayo-clinic.png",
     href: "https://www.mayoclinic.org/",
   },
   {
-    name: "Michelin",
-    logo: "/images/partners/michelin.webp",
-    href: "https://www.michelin.com/",
+    name: "Procter & Gamble",
+    logo: "/images/partners/pg.svg",
+    href: "https://us.pg.com/",
   },
   {
     name: "Publix",
@@ -42,9 +43,19 @@ export const partners: Partner[] = [
     href: "https://www.publix.com/",
   },
   {
+    name: "Abbott",
+    logo: "/images/partners/abbott.svg",
+    href: "https://www.abbott.com/en-us/homepage",
+  },
+  {
     name: "Sandia National Laboratories",
     logo: "/images/partners/sandia.png",
     href: "https://www.sandia.gov/",
+  },
+  {
+    name: "Michelin",
+    logo: "/images/partners/michelin.webp",
+    href: "https://www.michelin.com/",
   },
   {
     name: "PepsiCo",
@@ -71,11 +82,6 @@ export const partners: Partner[] = [
     name: "Tucker-Davis Technologies",
     logo: "/images/partners/tucker-davis.png",
     href: "https://www.tdt.com/",
-  },
-  {
-    name: "Abbott",
-    logo: "/images/partners/abbott.svg",
-    href: "https://www.abbott.com/en-us/homepage",
   },
   {
     name: "Florida Community Innovation",
