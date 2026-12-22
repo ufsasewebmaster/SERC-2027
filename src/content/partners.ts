@@ -22,14 +22,14 @@ export const partners: Partner[] = [
     href: "https://www.jpmorganchase.com/",
   },
   {
+    name: "Tesla",
+    logo: "/images/partners/tesla.png",
+    href: "https://www.tesla.com/",
+  },
+  {
     name: "Mayo Clinic",
     logo: "/images/partners/mayo-clinic.png",
     href: "https://www.mayoclinic.org/",
-  },
-  {
-    name: "Mortenson",
-    logo: "/images/partners/mortenson.png",
-    href: "https://www.mortenson.com/",
   },
   {
     name: "Michelin",
@@ -51,6 +51,11 @@ export const partners: Partner[] = [
     logo: "/images/partners/pepsico.png",
     href: "https://www.pepsico.com/",
     logoFit: "cover",
+  },
+  {
+    name: "Mortenson",
+    logo: "/images/partners/mortenson.png",
+    href: "https://www.mortenson.com/",
   },
   {
     name: "Mitsubishi Motors",

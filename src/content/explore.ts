@@ -28,7 +28,7 @@ export const exploreCategories: ExploreCategory[] = [
     id: "parking",
     label: "Parking",
     color: "bg-star",
-    pin: { x: 25, y: 39 },
+    pin: { x: 25, y: 44 },
     parkingNote: {
       summary: "No permit needed on weekends.",
       reminder: "Check signs and avoid reserved spaces.",
@@ -77,7 +77,7 @@ export const exploreCategories: ExploreCategory[] = [
     id: "stay",
     label: "Stay",
     color: "bg-sky",
-    pin: { x: 73, y: 39 },
+    pin: { x: 73, y: 44 },
     places: [
       {
         name: "Hilton University of Florida Conference Center",
@@ -119,7 +119,7 @@ export const exploreCategories: ExploreCategory[] = [
     id: "eat",
     label: "Eat & Drink",
     color: "bg-blush",
-    pin: { x: 25, y: 80 },
+    pin: { x: 25, y: 85 },
     places: [
       {
         name: "Opus Coffee at Innovation",
@@ -154,7 +154,7 @@ export const exploreCategories: ExploreCategory[] = [
     id: "explore",
     label: "Explore",
     color: "bg-sage",
-    pin: { x: 74, y: 80 },
+    pin: { x: 74, y: 85 },
     places: [
       {
         name: "Harn Museum of Art",

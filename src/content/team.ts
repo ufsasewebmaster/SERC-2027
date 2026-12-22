@@ -119,4 +119,11 @@ export const team: TeamMember[] = [
     photo: "/images/team/andrew.jpg",
     linkedin: "https://www.linkedin.com/in/andrewchen0617/",
   },
+  {
+    name: "Tiffany Chen",
+    position: "Website Lead",
+    major: "Computer Science",
+    photo: "/images/team/tiff.png",
+    linkedin: "https://www.linkedin.com/in/ttiffanychen/",
+  },
 ];

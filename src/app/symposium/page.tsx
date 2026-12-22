@@ -67,6 +67,9 @@ export default function SymposiumPage() {
               Sign Up to Present
             </span>
           </a>
+          <p className="mt-3 text-center text-lg text-ink/80">
+            Interest form due {symposium.interestDeadline}!
+          </p>
           {!hasLink && (
             <p className="mt-4 text-center text-lg text-ink/80 sm:text-xl">
               Applications open soon!

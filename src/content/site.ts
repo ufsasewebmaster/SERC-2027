@@ -22,9 +22,24 @@ export const event = {
 };
 
 export const socials = [
-  { label: "Instagram", handle: "@saseserc", href: "https://www.instagram.com/saseserc/", icon: "instagram" },
-  { label: "LinkedIn", handle: "UF SASE", href: "https://www.linkedin.com/company/ufsase/", icon: "linkedin" },
-  { label: "Discord", handle: "Join the server", href: "https://discord.gg/nhd4WB88Vg", icon: "discord" },
+  {
+    label: "Instagram",
+    handle: "@saseserc",
+    href: "https://www.instagram.com/saseserc/",
+    icon: "instagram",
+  },
+  {
+    label: "LinkedIn",
+    handle: "UF SASE",
+    href: "https://www.linkedin.com/company/ufsase/",
+    icon: "linkedin",
+  },
+  {
+    label: "Discord",
+    handle: "Join the server",
+    href: "https://discord.gg/nhd4WB88Vg",
+    icon: "discord",
+  },
 ] as const;
 
 export const registration = {
@@ -35,7 +50,8 @@ export const registration = {
   // Published Google Form responder URL (/viewform or forms.gle).
   // The form collects attendee details, explains payment, and accepts receipt uploads.
   // Leave empty until ready; the ticket shows a disabled button instead of an old link.
-  formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdVKtveKJEHKX5P61Cw74g5KM-SRlzJYsf8aXQdOe6Q70agwg/viewform",
+  formUrl:
+    "https://docs.google.com/forms/d/e/1FAIpQLSdVKtveKJEHKX5P61Cw74g5KM-SRlzJYsf8aXQdOe6Q70agwg/viewform",
 };
 
 export const about = {
@@ -60,14 +76,34 @@ export const about = {
     },
   ],
   photos: [
-    { src: "/images/past-group.jpg", alt: "A large group of SASE students posing together at a past regional conference", caption: "The whole crew" },
-    { src: "/images/past-career-fair.jpg", alt: "Students talking with a recruiter at a past SERC career fair", caption: "Career fair" },
-    { src: "/images/past-poster.jpg", alt: "A student presenting a research poster", caption: "Research symposium" },
-    { src: "/images/past-workshop.jpg", alt: "Students seated in a meeting room during a workshop", caption: "Workshops" },
+    {
+      src: "/images/past-group.jpg",
+      alt: "A large group of SASE students posing together at a past regional conference",
+      caption: "The whole crew",
+    },
+    {
+      src: "/images/past-career-fair.jpg",
+      alt: "Students talking with a recruiter at a past SERC career fair",
+      caption: "Career fair",
+    },
+    {
+      src: "/images/past-poster.jpg",
+      alt: "A student presenting a research poster",
+      caption: "Research symposium",
+    },
+    {
+      src: "/images/past-workshop.jpg",
+      alt: "Students seated in a meeting room during a workshop",
+      caption: "Workshops",
+    },
   ],
 };
 
-export type BoxItem = { title: string; body: string; link?: { label: string; href: string } };
+export type BoxItem = {
+  title: string;
+  body: string;
+  link?: { label: string; href: string };
+};
 
 export const whatsInTheBox: BoxItem[] = [
   {
@@ -105,7 +141,11 @@ export const whatsInTheBox: BoxItem[] = [
   },
 ];
 
-export type Faq = { q: string; a: string; link?: { label: string; href: string } };
+export type Faq = {
+  q: string;
+  a: string;
+  link?: { label: string; href: string };
+};
 
 /** TODO: drafts written from the old site — replace with the team's final questions. */
 export const faqs: Faq[] = [
@@ -134,7 +174,9 @@ export const faqs: Faq[] = [
 
 export const symposium = {
   // Public research symposium application form.
-  applyUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeUDSvh0uS3bmkOv_EZt97R-XfVrb-JwNJTzIzsdj0Bi5kDpQ/viewform",
+  applyUrl:
+    "https://docs.google.com/forms/d/e/1FAIpQLSeUDSvh0uS3bmkOv_EZt97R-XfVrb-JwNJTzIzsdj0Bi5kDpQ/viewform",
+  interestDeadline: "January 7th, 2027",
   // Final poster submission form (separate from the sign-up form above).
   posterUrl: "https://forms.gle/2ERmoeWExkj7cwPc7",
   posterDeadline: "January 14th, 2027",
