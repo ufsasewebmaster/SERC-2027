@@ -26,7 +26,6 @@ export const partners: Partner[] = [
     logo: "/images/partners/tesla.png",
     href: "https://www.tesla.com/",
   },
-
   {
     name: "Mayo Clinic",
     logo: "/images/partners/mayo-clinic.png",
@@ -95,20 +94,25 @@ export const partners: Partner[] = [
   },
 ];
 
-export const foodSponsors: Partner[] = [
+export const productSponsors: Partner[] = [
   {
     name: "PUR Gum",
-    logo: "/images/food-sponsors/pur-gum.png",
+    logo: "/images/product-sponsors/pur-gum.png",
     href: "https://thepurcompany.com/",
   },
   {
     name: "Nami Matcha",
-    logo: "/images/food-sponsors/nami-matcha.png",
+    logo: "/images/product-sponsors/nami-matcha.png",
     href: "https://namimatcha.com/",
   },
   {
     name: "JiMMYBAR",
-    logo: "/images/food-sponsors/jimmybar.png",
+    logo: "/images/product-sponsors/jimmybar.png",
     href: "https://jimmybars.com/",
+  },
+  {
+    name: "DUDE Wipes",
+    logo: "/images/product-sponsors/dude-wipes.svg",
+    href: "https://dudewipes.com/",
   },
 ];

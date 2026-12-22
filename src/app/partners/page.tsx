@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
 import { event } from "@/content/site";
-import { foodSponsors } from "@/content/partners";
+import { productSponsors } from "@/content/partners";
 import PartnerGrid from "@/components/PartnerGrid";
 import { pageMetadata } from "@/lib/seo";
 
@@ -31,18 +31,18 @@ export default function PartnersPage() {
           <PartnerGrid />
 
           <section
-            aria-labelledby="food-sponsors-heading"
+            aria-labelledby="product-sponsors-heading"
             // className="mt-16 border-t-2 border-dashed border-ink/25 pt-12 text-center"
             className="mt-16 text-center"
           >
             <h2
-              id="food-sponsors-heading"
+              id="product-sponsors-heading"
               className="font-heading text-2xl font-bold sm:text-3xl"
             >
-              Food and Refreshment Sponsors
+              Product Sponsors
             </h2>
             <ul className="mt-8 flex flex-wrap justify-center gap-5 sm:gap-6">
-              {foodSponsors.map((sponsor, i) => {
+              {productSponsors.map((sponsor, i) => {
                 const logo = (
                   <div className="relative mx-auto size-24 sm:size-28">
                     <Image
@@ -97,7 +97,10 @@ export default function PartnersPage() {
             </a>
             <p className="mt-3 text-lg">
               or{" "}
-              <a href={`mailto:${event.alternateContactEmail}?subject=SERC%202027%20Partnership`} className="font-semibold underline underline-offset-4">
+              <a
+                href={`mailto:${event.alternateContactEmail}?subject=SERC%202027%20Partnership`}
+                className="font-semibold underline underline-offset-4"
+              >
                 {event.alternateContactEmail}
               </a>
             </p>
